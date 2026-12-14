@@ -7,7 +7,7 @@
   <link rel="icon" href="asset/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="asset/img/favicon-180.png">
   <link rel="preload" href="asset/fonts/WebPlus_Cordata_PPC-400.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" as="image" href="asset/tavole/05-fuga.jpg">
+  <link rel="preload" as="image" href="asset/tavole/slide-00.jpg">
   <link rel="stylesheet" href="asset/css/formicaio.css">
 </head>
 <body data-scene="landing">
@@ -34,6 +34,8 @@
       <button class="btn btn-pieno" id="startBtn">Start</button>
       <button class="btn" id="tutorialBtn" aria-haspopup="dialog" aria-controls="tutorial">Tutorial</button>
     </div>
+    <img src="asset/img/ant-left.png" alt="" class="ant ant-left" aria-hidden="true">
+    <img src="asset/img/ant-right.png" alt="" class="ant ant-right" aria-hidden="true">
   </main>
 
   <!-- DIALOGUE -->
@@ -45,6 +47,7 @@
 
   <!-- CHAT -->
   <section class="scena" id="chat" hidden>
+    <img src="asset/img/formiche.png" alt="" class="formiche-dodge" aria-hidden="true">
     <div class="conversazione" id="conversazione" role="log" aria-live="polite"></div>
     <form class="campo" id="campo" autocomplete="off">
       <input id="messaggio" name="messaggio" type="text" maxlength="1000" placeholder="Type your message..." aria-label="Type your message">

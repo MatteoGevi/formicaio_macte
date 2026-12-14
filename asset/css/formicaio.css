@@ -17,6 +17,8 @@
   --ink:    #82c143;      /* toner, sampled from the plates */
   --ink-2:  #e0483c;      /* second plate, lifted from #812427 so it reads on black */
   --ink-2-deep: #812427;
+  --bordeaux: #8f292b;   /* the red of the old boxes */
+  --mint:   #9dd3a1;     /* the old text green */
   --paper:  #edeae3;      /* the cream of the paper plates */
   --paper-ink: #25211e;   /* black as it sits on that paper */
   --paper-red: #e94a37;
@@ -122,9 +124,11 @@ body:not([data-scene="landing"]) .footer_text { display: none; }
 .lede {
   max-width: 34em; margin: 0;
   font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5;
-  background: var(--ground);
+  background: var(--bordeaux);
+  color: var(--mint);
+  text-shadow: 1px 1px 2px #000;
   padding: 16px 20px;
-  border: 1px solid var(--hair);
+  border: 1px solid #000;
 }
 .azioni { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
@@ -146,8 +150,10 @@ body:not([data-scene="landing"]) .footer_text { display: none; }
 #dialogo { display: flex; align-items: flex-end; cursor: inherit; }
 .didascalia {
   width: min(100%, 760px);
-  background: rgba(5, 5, 4, .9);
-  border: 1px solid var(--ink);
+  background: var(--bordeaux);
+  border: 1px solid #000;
+  color: var(--mint);
+  text-shadow: 1px 1px 2px #000;
   padding: clamp(16px, 2.4vw, 26px) clamp(18px, 2.8vw, 30px);
   margin-left: clamp(0px, 3vw, 40px);
   margin-bottom: clamp(0px, 2vh, 20px);
@@ -156,7 +162,7 @@ body:not([data-scene="landing"]) .footer_text { display: none; }
   margin: 0; min-height: 3em;
   font-size: clamp(19px, 2vw, 26px); line-height: 1.4; font-weight: 400;
 }
-.didascalia[data-voce="agent"] .battuta { color: var(--ink); }
+.didascalia[data-voce="agent"] .battuta { color: var(--mint); }
 .caret { display: inline-block; width: .5em; height: 1em; margin-left: 2px; background: currentColor; vertical-align: -0.12em; animation: lampo 1s steps(1) infinite; }
 @keyframes lampo { 50% { opacity: 0; } }
 
@@ -169,11 +175,11 @@ body:not([data-scene="landing"]) .footer_text { display: none; }
   scrollbar-width: thin; scrollbar-color: var(--ink) transparent;
   mask-image: linear-gradient(to bottom, transparent 0, #000 40px);
 }
-.msg { margin: 0 0 22px; padding: 14px 18px; background: rgba(5, 5, 4, .88); border-left: 1px solid var(--hair); }
+.msg { margin: 0 0 14px; padding: 14px 18px; background: var(--bordeaux); border: 1px solid #000; color: var(--mint); text-shadow: 1px 1px 2px #000; }
 .msg p { margin: 0 0 .6em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
 .msg p:last-child { margin-bottom: 0; }
-.msg.agent { border-left: 1px solid var(--ink); }
-.msg.agent p { color: var(--ink); }
+.msg.agent { border-left: 3px solid var(--ink); }
+.msg.tu { background: rgba(5, 5, 4, .9); border-color: var(--bordeaux); }
 .msg.attesa .punti { display: inline-flex; gap: 6px; }
 .msg.attesa .punti i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: punto 1.2s var(--ease) infinite; }
 .msg.attesa .punti i:nth-child(2) { animation-delay: .15s; }
@@ -257,3 +263,24 @@ body[data-scene="fine"] .foglio { opacity: 1; transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .tavola img, .tavola img.on { transform: none; }
 }
+
+/* the old ants, through the press */
+.ant {
+  position: absolute; z-index: 1;
+  width: clamp(140px, 22vw, 300px); height: auto;
+  pointer-events: auto;
+  transition: transform .6s var(--ease);
+}
+.ant-left { left: clamp(0px, 3%, 30px); bottom: 22%; transform: rotate(-20deg); }
+.ant-right { right: clamp(0px, 3%, 30px); top: 12%; transform: rotate(20deg); }
+.ant-left:hover { transform: rotate(-24deg) translateX(-10px); }
+.ant-right:hover { transform: rotate(24deg) translateX(10px); }
+#landing > :not(.ant) { position: relative; z-index: 2; }
+
+.formiche-dodge {
+  position: fixed; z-index: -1;
+  width: clamp(320px, 50vw, 760px); height: auto;
+  right: -6vw; bottom: 4vh;
+  opacity: .5; pointer-events: none;
+}
+@media (max-width: 640px) { .ant { width: 120px; opacity: .8; } .formiche-dodge { opacity: .25; } }

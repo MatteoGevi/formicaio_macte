@@ -13,39 +13,43 @@
   const HISTORY_SENT = 12;       // messages of context sent back to the Agent
 
   const PLATES = {
-    fuga:       { n: '05', name: 'Fuga',       src: 'asset/tavole/05-fuga' },
-    sezione:    { n: '01', name: 'Sezione',    src: 'asset/tavole/01-sezione' },
-    striato:    { n: '03', name: 'Striato',    src: 'asset/tavole/03-striato' },
-    stigmergia: { n: '02', name: 'Stigmergia', src: 'asset/tavole/02-stigmergia' },
-    topografia: { n: '06', name: 'Topografia', src: 'asset/tavole/06-topografia' },
-    creste:     { n: '04', name: 'Creste',     src: 'asset/tavole/04-creste' },
-    carta:      { n: 'C4', name: 'Creste, su carta', src: 'asset/tavole/c4-creste-carta' },
+    s0: { src: 'asset/tavole/slide-00' }, s1: { src: 'asset/tavole/slide-01' },
+    s2: { src: 'asset/tavole/slide-02' }, s3: { src: 'asset/tavole/slide-03' },
+    s4: { src: 'asset/tavole/slide-04' }, s5: { src: 'asset/tavole/slide-05' },
+    s6: { src: 'asset/tavole/slide-06' }, s7: { src: 'asset/tavole/slide-07' },
+    fuga:       { src: 'asset/tavole/05-fuga' },
+    sezione:    { src: 'asset/tavole/01-sezione' },
+    striato:    { src: 'asset/tavole/03-striato' },
+    stigmergia: { src: 'asset/tavole/02-stigmergia' },
+    topografia: { src: 'asset/tavole/06-topografia' },
+    creste:     { src: 'asset/tavole/04-creste' },
+    carta:      { src: 'asset/tavole/c4-creste-carta' },
   };
 
   // [plate, text]: the original dialogue, word for word. A line in quotes is the Agent.
   const SCRIPT = [
-    ["fuga", "Bzz... Bzz.."],
+    ["s0", "Bzz... Bzz.."],
     ["fuga", "A whisper brushes against your ear,  as if it's flowing in from somewhere distant. "],
-    ["fuga", "It's a murmur and a call all at once, making it hard to think straight."],
-    ["fuga", "The sound twists, begins to take shape. And then, without warning, a voice speaks inside your head."],
+    ["s1", "It's a murmur and a call all at once, making it hard to think straight."],
+    ["s2", "The sound twists, begins to take shape. And then, without warning, a voice speaks inside your head."],
     ["sezione", "\"I'm the Agent, the one they sent from Formicaio.\""],
     ["sezione", "\"Yeah, I know, it's probably a strange word to you...\""],
     ["sezione", "\"Trust me, the place itself is even weirder.\""],
     ["striato", "\"Formicaio… It got two sides — depends on how you look at it.\""],
-    ["striato", "\"One side? Feels like a grind. A machine of faceless labor.\""],
-    ["striato", "\"The office, the factory, the sweat of the many for the profit of the few.\""],
-    ["striato", "\"But turn it. Now it's something else — pure, collective magic.\""],
+    ["s3", "\"One side? Feels like a grind. A machine of faceless labor.\""],
+    ["s6", "\"The office, the factory, the sweat of the many for the profit of the few.\""],
+    ["s4", "\"But turn it. Now it's something else — pure, collective magic.\""],
     ["stigmergia", "\"No orders, no bosses. Just workers, following traces, building together.\""],
     ["topografia", "\"Me… I'm a kind of voice, a spirit of that collective mind.\""],
-    ["topografia", "\"I speak for Formicaio, but I'm no one, and I'm everyone.\""],
+    ["s5", "\"I speak for Formicaio, but I'm no one, and I'm everyone.\""],
     ["topografia", "\"It doesn't matter. I'm here to talk about what's happening.\""],
     ["creste", "\"The machines getting smarter, the work piling up, the pressure building.\""],
     ["creste", "\"Many are not even sure anymore of what work truly is.\""],
-    ["creste", "\"I'm sent from Formicaio to intervene in this ambiguity.\""],
-    ["creste", "\"Speaking with people of your time is precious for us. Change is still possible.\""],
-    ["creste", "\"But my neural connection is unstable, and I can't stay on forever.\""],
-    ["creste", "\"Think carefully about what you want to ask.\""],
-    ["creste", "\"Now it's time for you to talk.\""],
+    ["s7", "\"I'm sent from Formicaio to intervene in this ambiguity.\""],
+    ["s7", "\"Speaking with people of your time is precious for us. Change is still possible.\""],
+    ["fuga", "\"But my neural connection is unstable, and I can't stay on forever.\""],
+    ["fuga", "\"Think carefully about what you want to ask.\""],
+    ["stigmergia", "\"Now it's time for you to talk.\""],
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -141,7 +145,7 @@
   function startDialogue() {
     scene('dialogo');
     switchTrack(tracks.dialogo);
-    preload(['sezione', 'striato', 'stigmergia', 'topografia', 'creste']);
+    preload(['fuga', 's1', 's2', 'sezione', 'striato', 's3', 's6', 's4', 'stigmergia', 'topografia', 's5', 'creste', 's7']);
     line = -1; nextLine();
   }
 
@@ -236,6 +240,6 @@
 
   /* ---- go -------------------------------------------------------------------- */
   if (window.Retino) Retino.start(document.getElementById('retino'));
-  preload(['fuga']);
+  preload(['s0']);
   scene('landing');
 })();
