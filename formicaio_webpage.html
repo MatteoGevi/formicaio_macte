@@ -1,156 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preload" href="asset/css/WebPlus_Cordata_PPC-400.woff" as="font" type="font/woff" crossorigin>
-    <title>FORMICAIO ALPHA VERSION</title>
-    <!-- Autoplaying audio muted initially -->
-    <audio id="backgroundAudio" autoplay loop muted>
-        <source src="asset/css/kinked_menu_fancy.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
-    <!-- CSS files for both landing page and chatbot -->
-    <link rel="stylesheet" href="asset/css/styles_landing.css">
-    <link rel="stylesheet" href="asset/css/styles.css">
-    <link rel="icon" href="asset/css/png/LOGO_favicon.svg" type="image/png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FORMICAIO</title>
+  <meta name="description" content="FORMICAIO: a conversation with an agent sent from the anthill, about work, automation and what could come after.">
+  <meta name="theme-color" content="#050504">
+  <link rel="icon" href="asset/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="asset/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap">
+  <link rel="preload" as="image" href="asset/tavole/05-fuga.jpg">
+  <link rel="stylesheet" href="asset/css/formicaio.css">
 </head>
-<body>
-    <canvas id="particleCanvas" style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 1;
-        opacity: 0.5;
-    "></canvas>
-    <!-- Landing Page Section -->
-    <div class="landing-container" id="landingPage">
-        <img src="asset/css/png/formicaio_logo.png" alt="Formicaio Logo" class="formicaio-logo">
-        <div class="description-box">
-            <p class="description-text">Welcome to FORMICAIO. Brace yourself. Your brain is approaching the neural proximity of an insurgent mind. Through this interface, you'll be chatting with them—me.</p>
-        </div>
-        <div class="buttons">
-            <button id="startChatBtn" class="start-btn">Start</button>
-            <button id="tutorialBtn" class="tutorial-btn">Tutorial</button>
-        </div>
-        <img src="asset/css/png/ant_left.png" alt="Ant Left" class="ant ant-left">
-        <img src="asset/css/png/ant_right.png" alt="Ant Right" class="ant ant-right">
+<body data-scene="landing">
+
+  <!-- the live screen: dots on a 15° lattice, fed by a field and by the visitor's own traces -->
+  <canvas id="retino" aria-hidden="true"></canvas>
+
+  <!-- the plate currently on the press (dialogue, chat, ending) -->
+  <div class="tavola" id="tavola" aria-hidden="true">
+    <img id="tavolaA" alt="">
+    <img id="tavolaB" alt="">
+  </div>
+
+  <!-- press furniture: registration crosses, rulers, the band at the foot -->
+  <div class="furniture" aria-hidden="true">
+    <svg class="crocino tl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
+    <svg class="crocino tr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
+    <svg class="crocino bl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
+    <svg class="crocino br" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
+    <div class="righello top"></div>
+    <div class="righello left"></div>
+  </div>
+
+  <header class="banda banda-top">
+    <span class="caps">Formicaio</span>
+    <span class="caps dim" id="bandaTavola">Plate 00 · Entrance</span>
+    <span class="caps dim hide-s" id="bandaSegnale">Signal —</span>
+  </header>
+
+  <!-- LANDING -->
+  <main class="scena" id="landing" aria-labelledby="titolo">
+    <h1 id="titolo" class="logo"><img src="asset/img/formicaio-logo.png" alt="FORMICAIO" width="1200" height="272"></h1>
+    <p class="lede">Welcome to FORMICAIO. Brace yourself. Your brain is approaching the neural proximity of an insurgent mind. Through this interface, you'll be chatting with them — me.</p>
+    <div class="azioni">
+      <button class="btn btn-pieno" id="startBtn">Start</button>
+      <button class="btn" id="tutorialBtn" aria-haspopup="dialog" aria-controls="tutorial">How it works</button>
     </div>
+    <p class="nota caps dim">Wherever you pass, you leave traces.</p>
+  </main>
 
-    <!-- Tutorial Panel -->
-    <div class="overlay" id="overlay"></div>
-    <div class="tutorial-panel" id="tutorialPanel">
-        <button class="close-btn">×</button>
-        <div class="tutorial-content">
-            <p>How to use Formicaio</p>
-            <p>Formicaio is an interactive chat experience about work and automation with an AI agent.
-            Note: This is a desktop experience. Please use a computer and Google Chrome for the best interaction.</p>
-                
-
-    <div style="text-align: left; color: black;">
-        <strong>CONTROLS</strong>
-        <ul style="list-style-type: none; padding-left: 0;">
-            <li>• Click/press Enter to advance</li>
-            <li>• Type in chat when prompted</li>
-            <li>• Sound on recommended</li>
-            <li>• Takes 10-15 minutes</li>
-        </ul>
+  <!-- DIALOGUE: the agent arrives, one plate at a time -->
+  <section class="scena" id="dialogo" hidden aria-live="polite">
+    <div class="didascalia" id="didascalia">
+      <p class="eyebrow caps" id="voce">Transmission</p>
+      <p class="battuta" id="battuta"></p>
+      <p class="avanti caps dim" id="avanti">Click · Enter ↵</p>
     </div>
+  </section>
 
-    <div style="text-align: left; color: black;">
-        <strong>CONVERSATION EXAMPLES</strong>
-        <ul style="list-style-type: none; padding-left: 10px;">
-            <li>"Lately I've been questioning if my creative work still matters in this AI era"</li>
-            <li>"The office culture kills me, but my team feels like family"</li>
-            <li>"I dream of a future where humans and machines truly collaborate"</li>
-        </ul>
-        <ul style="list-style-type: none; padding-left: 10px;">
-            <li>"Sometimes I wonder if AI understands loneliness like we do"</li>
-            <li>"The line between work and life keeps blurring since the pandemic"</li>
-            <li>"Maybe automation will free us to pursue what really matters"</li>
-        </ul>
-        </ul>
+  <!-- CHAT -->
+  <section class="scena" id="chat" hidden>
+    <div class="conversazione" id="conversazione" role="log" aria-live="polite" aria-label="Conversation with the Agent"></div>
+    <form class="campo" id="campo" autocomplete="off">
+      <label for="messaggio" class="sr">Your message</label>
+      <input id="messaggio" name="messaggio" type="text" maxlength="1000" placeholder="Say something true…">
+      <button class="btn btn-pieno" type="submit" id="invia">Send</button>
+    </form>
+  </section>
+
+  <!-- ENDING: the connection drops, the screen turns to paper -->
+  <section class="scena" id="fine" hidden aria-live="polite">
+    <div class="foglio">
+      <p class="eyebrow caps">Connection lost</p>
+      <p class="chiusa">The connection vanishes, leaving behind only the echo of the Agent's words.</p>
+      <p>How did the conversation make you feel? Has your opinion on these issues shifted?</p>
+      <p>Tell us at <a href="mailto:reincantamento@gmail.com">reincantamento@gmail.com</a>.</p>
+      <p>This was only the first incursion from FORMICAIO. More emissaries are on the move. Keep following the Agent on <a href="https://x.com/FORMICAIO_17" target="_blank" rel="noopener">X</a>.</p>
+      <button class="btn" id="ricomincia">Start again</button>
     </div>
+  </section>
 
-    <div style="text-align: left; color: black;">
-        <strong>TIPS</strong>
-        <ul style="list-style-type: none; padding-left: 0;">
-            <li>• These are suggested interactions but you can virtually chat about every topic!</li>
-            <li>• Try to be as honest as possible, there are no right or wrong answers</li>
-            <li>• We don't collect your answers, so your feedback is important!</li>
-            <li>• Take your time</li>
-        </ul>
-    </div>
-</div>
-        </div>
-    </div>
+  <!-- HOW IT WORKS: a paper sheet over the press -->
+  <div class="velo" id="velo" hidden></div>
+  <aside class="tutorial" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitolo" hidden>
+    <button class="chiudi" id="chiudiTutorial" aria-label="Close">×</button>
+    <p class="eyebrow caps">Instructions · Sheet 1/1</p>
+    <h2 id="tutorialTitolo">How to use Formicaio</h2>
+    <p>Formicaio is an interactive conversation about work and automation with an AI agent. It works best on a computer with the sound on.</p>
+    <h3 class="caps">Controls</h3>
+    <ul>
+      <li>Click, tap or press Enter to advance</li>
+      <li>Type in the chat when prompted</li>
+      <li>Sound on is recommended</li>
+      <li>It takes 10–15 minutes</li>
+    </ul>
+    <h3 class="caps">Ways to begin</h3>
+    <ul class="esempi">
+      <li>“Lately I've been questioning if my creative work still matters in this AI era”</li>
+      <li>“The office culture kills me, but my team feels like family”</li>
+      <li>“I dream of a future where humans and machines truly collaborate”</li>
+      <li>“Sometimes I wonder if AI understands loneliness like we do”</li>
+      <li>“The line between work and life keeps blurring”</li>
+      <li>“Maybe automation will free us to pursue what really matters”</li>
+    </ul>
+    <h3 class="caps">Tips</h3>
+    <ul>
+      <li>These are only suggestions: you can talk about anything</li>
+      <li>Be as honest as you can, there are no right or wrong answers</li>
+      <li>We don't store your answers, so your feedback matters</li>
+      <li>Take your time</li>
+    </ul>
+  </aside>
 
-    <!-- Chatbot Section (hidden initially) -->
-    <div class="container" id="chatbotSection" style="display: none;">
-        <div id="fadeOverlay"></div>
-        <div class="background"></div>
-        <div class="image-box" id="imageBox" style="display: none;">
-            <img id="dialogImage" src="asset/css/png/slide-dialogo0.jpeg" alt="Slide 0">
-        </div>
-        <div class="chat-box" id="chatBox">
-            <div class="chat-box-inner">
-                <p class="InitalDialogue" id="chatMessage">Bzz Bzz… <br></p>
-            </div>
-            <div class="cursor" id="cursor"></div>
-        </div>
-        <div id="userInputBox" style="display: none;">
-            <input type="text" id="userInputField" placeholder="Type your message...">
-            <button id="sendButton">Send</button>
-        </div>
-    </div>
+  <footer class="banda banda-bottom">
+    <button class="suono caps" id="suono" aria-pressed="false">Sound off</button>
+    <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5" aria-label="Volume">
+    <span class="caps dim hide-s">© 2025–2026 Formicaio · CC BY-NC-SA 4.0</span>
+  </footer>
 
-    <footer>
-        <div class="sound-control">
-            <button id="soundButton" class="sound-btn">Sound</button>
-            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" class="volume-slider">
-        </div>
-    
-        <p class="footer_text">© 2025 FORMICAIO ALPHA VERSION - Licensed under CC BY-NC-SA 4.0</p>
-    </footer>
-
-    <!-- JavaScript to toggle between sections -->
-    <script>
-        const startChatBtn = document.getElementById('startChatBtn');
-        const landingPage = document.getElementById('landingPage');
-        const chatbotSection = document.getElementById('chatbotSection');
-        
-        startChatBtn.addEventListener('click', function() {
-            landingPage.style.display = 'none';
-            chatbotSection.style.display = 'block';
-        });
-
-        // Tutorial panel functionality
-        const tutorialBtn = document.getElementById('tutorialBtn');
-        const tutorialPanel = document.getElementById('tutorialPanel');
-        const overlay = document.getElementById('overlay');
-        const closeBtn = document.querySelector('.close-btn');
-
-        tutorialBtn.addEventListener('click', function() {
-            tutorialPanel.style.display = 'block';
-            overlay.style.display = 'block';
-        });
-
-        closeBtn.addEventListener('click', function() {
-            tutorialPanel.style.display = 'none';
-            overlay.style.display = 'none';
-        });
-
-        overlay.addEventListener('click', function() {
-            tutorialPanel.style.display = 'none';
-            overlay.style.display = 'none';
-        });
-    </script>
-
-    <!-- Include the chatbot script -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="/asset/live_agent.js"></script>
+  <script src="asset/js/retino.js"></script>
+  <script src="asset/js/formicaio.js"></script>
 </body>
 </html>

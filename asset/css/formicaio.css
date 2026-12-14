@@ -1,0 +1,290 @@
+/* FORMICAIO — printed the Minor Index way.
+   Two inks and a ground. Green is the toner, red is the second plate,
+   black is the night sheet and cream is the paper the ending is printed on.
+   Nothing glows: a press has no light, only ink and the absence of it. */
+
+:root {
+  --ground: #050504;      /* the night sheet */
+  --ink:    #82c143;      /* toner, sampled from the plates */
+  --ink-2:  #e0483c;      /* second plate, lifted from #812427 so it reads on black */
+  --ink-2-deep: #812427;
+  --paper:  #edeae3;      /* the cream of the paper plates */
+  --paper-ink: #25211e;   /* black as it sits on that paper */
+  --paper-red: #e94a37;
+  --text:   #e9e6dc;
+  --dim:    rgba(233, 230, 220, .55);
+  --hair:   rgba(130, 193, 67, .35);
+
+  --sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --band: 40px;
+  --edge: clamp(14px, 2.4vw, 28px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 400 16px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  cursor: url('../img/cursore.png') 16 16, auto;
+  transition: background-color 2s var(--ease), color 2s var(--ease);
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--ink); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.caps, .eyebrow {
+  font-stretch: 118%;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+}
+.dim { color: var(--dim); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- the screen and the plate ------------------------------------------ */
+
+#retino {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.tavola { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.tavola img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.4s var(--ease), transform 14s linear, filter 1.4s var(--ease);
+}
+.tavola img.on { opacity: 1; transform: scale(1); }
+body[data-scene="chat"] .tavola img.on { opacity: .28; filter: saturate(.8); }
+
+/* the live screen sits over the plate and prints only where the visitor has been */
+body[data-scene="dialogo"] #retino,
+body[data-scene="chat"] #retino { z-index: 1; mix-blend-mode: screen; }
+body[data-scene="fine"] #retino { z-index: 1; mix-blend-mode: multiply; }
+
+/* ---- furniture ---------------------------------------------------------- */
+
+.furniture { position: fixed; inset: 0; z-index: 2; pointer-events: none; color: var(--ink); }
+.crocino {
+  position: absolute; width: 22px; height: 22px;
+  fill: none; stroke: currentColor; stroke-width: 1;
+}
+.crocino.tl { top: calc(var(--band) + 10px); left: 10px; }
+.crocino.tr { top: calc(var(--band) + 10px); right: 10px; }
+.crocino.bl { bottom: calc(var(--band) + 10px); left: 10px; }
+.crocino.br { bottom: calc(var(--band) + 10px); right: 10px; }
+
+.righello { position: absolute; opacity: .7; }
+.righello.top {
+  top: var(--band); left: 44px; right: 44px; height: 8px;
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 100px) top / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 10px) top / 100% 4px no-repeat;
+}
+.righello.left {
+  left: 0; top: calc(var(--band) + 44px); bottom: calc(var(--band) + 44px); width: 8px;
+  background:
+    repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 100px) left / 8px 100% no-repeat,
+    repeating-linear-gradient(180deg, currentColor 0 1px, transparent 1px 10px) left / 4px 100% no-repeat;
+}
+
+.banda {
+  position: fixed; left: 0; right: 0; z-index: 5;
+  height: var(--band);
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 var(--edge);
+  background: var(--ground);
+  color: var(--text);
+  transition: background-color 2s var(--ease), color 2s var(--ease);
+}
+.banda-top { top: 0; border-bottom: 1px solid var(--ink); justify-content: space-between; }
+.banda-bottom { bottom: 0; border-top: 1px solid var(--ink); }
+.banda-bottom > :last-child { margin-left: auto; }
+
+.suono { background: none; border: 0; padding: 6px 0; color: var(--text); }
+.suono[aria-pressed="true"] { color: var(--ink); }
+#volume { width: 96px; accent-color: var(--ink); }
+
+/* ---- scenes ------------------------------------------------------------- */
+
+.scena {
+  position: fixed;
+  top: calc(var(--band) + 20px); bottom: calc(var(--band) + 20px);
+  left: var(--edge); right: var(--edge);
+  z-index: 3;
+}
+
+/* landing */
+#landing {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: clamp(18px, 3vh, 32px);
+}
+.logo { margin: 0; line-height: 0; }
+.logo img { width: clamp(260px, 52vw, 680px); height: auto; }
+.lede {
+  max-width: 34em; margin: 0;
+  font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5;
+  background: var(--ground);
+  padding: 16px 20px;
+  border: 1px solid var(--hair);
+}
+.azioni { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.nota { margin: 0; padding: 6px 10px; background: var(--ground); }
+
+.btn {
+  min-width: 140px;
+  padding: 12px 22px;
+  background: var(--ground);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-weight: 600; font-stretch: 118%; letter-spacing: .13em; text-transform: uppercase; font-size: 12px;
+  transition: background-color .18s var(--ease), color .18s var(--ease), transform .12s var(--ease);
+}
+.btn:hover { background: var(--ink); color: var(--ground); }
+.btn:active { transform: translateY(1px); }
+.btn-pieno { background: var(--ink); color: var(--ground); }
+.btn-pieno:hover { background: var(--text); border-color: var(--text); }
+
+/* dialogue: a caption at the foot of the plate */
+#dialogo { display: flex; align-items: flex-end; cursor: inherit; }
+.didascalia {
+  width: min(100%, 760px);
+  background: rgba(5, 5, 4, .9);
+  border: 1px solid var(--ink);
+  padding: clamp(16px, 2.4vw, 26px) clamp(18px, 2.8vw, 30px);
+  margin-left: clamp(0px, 3vw, 40px);
+  margin-bottom: clamp(0px, 2vh, 20px);
+}
+.didascalia .eyebrow { margin: 0 0 10px; color: var(--ink); }
+.didascalia[data-voce="agent"] .eyebrow { color: var(--ink-2); }
+.battuta {
+  margin: 0; min-height: 3em;
+  font-size: clamp(19px, 2vw, 26px); line-height: 1.4; font-weight: 400;
+}
+.didascalia[data-voce="agent"] .battuta { color: var(--ink); }
+.avanti { margin: 14px 0 0; text-align: right; opacity: 0; transition: opacity .4s var(--ease); }
+.didascalia.pronta .avanti { opacity: 1; }
+.caret { display: inline-block; width: .5em; height: 1em; margin-left: 2px; background: currentColor; vertical-align: -0.12em; animation: lampo 1s steps(1) infinite; }
+@keyframes lampo { 50% { opacity: 0; } }
+
+/* chat */
+#chat { display: flex; flex-direction: column; align-items: center; }
+.conversazione {
+  flex: 1; width: min(100%, 760px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 8px 4px 24px;
+  scrollbar-width: thin; scrollbar-color: var(--ink) transparent;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 40px);
+}
+.msg { margin: 0 0 22px; padding: 14px 18px; background: rgba(5, 5, 4, .88); border-left: 1px solid var(--hair); }
+.msg .eyebrow { display: block; margin-bottom: 6px; color: var(--dim); }
+.msg p { margin: 0 0 .6em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
+.msg p:last-child { margin-bottom: 0; }
+.msg.agent { border-left: 1px solid var(--ink); }
+.msg.agent .eyebrow { color: var(--ink-2); }
+.msg.agent p { color: var(--ink); }
+.msg.attesa .eyebrow::after { content: ' · establishing neural connection'; color: var(--dim); }
+.msg.attesa .punti { display: inline-flex; gap: 6px; }
+.msg.attesa .punti i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: punto 1.2s var(--ease) infinite; }
+.msg.attesa .punti i:nth-child(2) { animation-delay: .15s; }
+.msg.attesa .punti i:nth-child(3) { animation-delay: .3s; }
+@keyframes punto { 0%, 100% { transform: scale(.4); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+
+.campo {
+  width: min(100%, 760px);
+  display: flex; gap: 10px;
+  padding-top: 12px;
+}
+.campo input {
+  flex: 1; min-width: 0;
+  background: var(--ground);
+  border: 1px solid var(--ink);
+  padding: 12px 14px;
+  font-size: 17px;
+  caret-color: var(--ink);
+}
+.campo input::placeholder { color: var(--dim); }
+.campo input:focus { outline: none; box-shadow: inset 0 0 0 1px var(--ink); }
+.campo :disabled { opacity: .45; cursor: progress; }
+
+/* ending: the screen turns to paper */
+body[data-scene="fine"] { background: var(--paper); color: var(--paper-ink); }
+body[data-scene="fine"] .banda { background: var(--paper); color: var(--paper-ink); border-color: var(--paper-ink); }
+body[data-scene="fine"] .suono { color: var(--paper-ink); }
+body[data-scene="fine"] #volume { accent-color: var(--paper-ink); }
+body[data-scene="fine"] .furniture { color: var(--paper-red); }
+body[data-scene="fine"] .dim { color: rgba(37, 33, 30, .6); }
+#fine { display: flex; align-items: center; justify-content: center; }
+.foglio {
+  width: min(100%, 620px);
+  background: var(--paper);
+  border: 1px solid var(--paper-ink);
+  padding: clamp(22px, 3vw, 36px);
+  font-size: clamp(16px, 1.4vw, 19px);
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 1.6s var(--ease) .6s, transform 1.6s var(--ease) .6s;
+}
+body[data-scene="fine"] .foglio { opacity: 1; transform: none; }
+.foglio .eyebrow { margin: 0 0 12px; color: var(--paper-red); }
+.foglio .chiusa { font-size: 1.25em; line-height: 1.35; font-weight: 500; margin-top: 0; }
+.foglio a { color: var(--paper-red); }
+.foglio .btn { margin-top: 10px; background: transparent; border-color: var(--paper-ink); color: var(--paper-ink); }
+.foglio .btn:hover { background: var(--paper-ink); color: var(--paper); }
+
+/* how it works: a paper sheet over the press */
+.velo { position: fixed; inset: 0; z-index: 8; background: rgba(5, 5, 4, .72); }
+.tutorial {
+  position: fixed; z-index: 9;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(92vw, 620px); max-height: calc(100dvh - 2 * var(--band) - 32px);
+  overflow-y: auto;
+  background: var(--paper); color: var(--paper-ink);
+  border: 1px solid var(--paper-ink);
+  padding: clamp(22px, 3vw, 34px);
+  font-size: 15px;
+}
+.tutorial h2 { margin: 0 0 10px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; font-stretch: 110%; }
+.tutorial h3 { margin: 22px 0 6px; color: var(--paper-red); }
+.tutorial .eyebrow { margin: 0 0 8px; color: rgba(37, 33, 30, .6); }
+.tutorial ul { margin: 0; padding-left: 1.1em; }
+.tutorial li { margin: 3px 0; }
+.tutorial li::marker { color: var(--paper-red); }
+.tutorial .esempi { list-style: none; padding: 0; font-style: italic; }
+.chiudi {
+  position: absolute; top: 10px; right: 12px;
+  width: 36px; height: 36px;
+  background: none; border: 1px solid var(--paper-ink); color: var(--paper-ink);
+  font-size: 20px; line-height: 1;
+}
+.chiudi:hover { background: var(--paper-ink); color: var(--paper); }
+
+/* ---- small screens ------------------------------------------------------ */
+@media (max-width: 640px) {
+  :root { --band: 36px; }
+  .hide-s { display: none; }
+  .righello, .crocino { display: none; }
+  .didascalia { margin: 0; }
+  .lede { padding: 12px 14px; }
+  .btn { min-width: 0; flex: 1; }
+  .campo .btn { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .tavola img, .tavola img.on { transform: none; }
+}
