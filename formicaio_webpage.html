@@ -3,122 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>FORMICAIO</title>
-  <meta name="description" content="FORMICAIO: a conversation with an agent sent from the anthill, about work, automation and what could come after.">
-  <meta name="theme-color" content="#050504">
+  <title>FORMICAIO ALPHA VERSION</title>
   <link rel="icon" href="asset/img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="asset/img/favicon-180.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,300..800&display=swap">
+  <link rel="preload" href="asset/fonts/WebPlus_Cordata_PPC-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" as="image" href="asset/tavole/05-fuga.jpg">
   <link rel="stylesheet" href="asset/css/formicaio.css">
 </head>
 <body data-scene="landing">
 
-  <!-- the live screen: dots on a 15° lattice, fed by a field and by the visitor's own traces -->
   <canvas id="retino" aria-hidden="true"></canvas>
 
-  <!-- the plate currently on the press (dialogue, chat, ending) -->
   <div class="tavola" id="tavola" aria-hidden="true">
     <img id="tavolaA" alt="">
     <img id="tavolaB" alt="">
   </div>
 
-  <!-- press furniture: registration crosses, rulers, the band at the foot -->
   <div class="furniture" aria-hidden="true">
     <svg class="crocino tl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
     <svg class="crocino tr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
     <svg class="crocino bl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
     <svg class="crocino br" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 0v24M0 12h24"/></svg>
-    <div class="righello top"></div>
-    <div class="righello left"></div>
   </div>
 
-  <header class="banda banda-top">
-    <span class="caps">Formicaio</span>
-    <span class="caps dim" id="bandaTavola">Plate 00 · Entrance</span>
-    <span class="caps dim hide-s" id="bandaSegnale">Signal —</span>
-  </header>
-
   <!-- LANDING -->
-  <main class="scena" id="landing" aria-labelledby="titolo">
-    <h1 id="titolo" class="logo"><img src="asset/img/formicaio-logo.png" alt="FORMICAIO" width="1200" height="272"></h1>
-    <p class="lede">Welcome to FORMICAIO. Brace yourself. Your brain is approaching the neural proximity of an insurgent mind. Through this interface, you'll be chatting with them — me.</p>
+  <main class="scena" id="landing">
+    <h1 class="logo"><img src="asset/img/formicaio-logo.png" alt="FORMICAIO" width="1200" height="272"></h1>
+    <p class="lede">Welcome to FORMICAIO. Brace yourself. Your brain is approaching the neural proximity of an insurgent mind. Through this interface, you'll be chatting with them—me.</p>
     <div class="azioni">
       <button class="btn btn-pieno" id="startBtn">Start</button>
-      <button class="btn" id="tutorialBtn" aria-haspopup="dialog" aria-controls="tutorial">How it works</button>
+      <button class="btn" id="tutorialBtn" aria-haspopup="dialog" aria-controls="tutorial">Tutorial</button>
     </div>
-    <p class="nota caps dim">Wherever you pass, you leave traces.</p>
   </main>
 
-  <!-- DIALOGUE: the agent arrives, one plate at a time -->
+  <!-- DIALOGUE -->
   <section class="scena" id="dialogo" hidden aria-live="polite">
     <div class="didascalia" id="didascalia">
-      <p class="eyebrow caps" id="voce">Transmission</p>
       <p class="battuta" id="battuta"></p>
-      <p class="avanti caps dim" id="avanti">Click · Enter ↵</p>
     </div>
   </section>
 
   <!-- CHAT -->
   <section class="scena" id="chat" hidden>
-    <div class="conversazione" id="conversazione" role="log" aria-live="polite" aria-label="Conversation with the Agent"></div>
+    <div class="conversazione" id="conversazione" role="log" aria-live="polite"></div>
     <form class="campo" id="campo" autocomplete="off">
-      <label for="messaggio" class="sr">Your message</label>
-      <input id="messaggio" name="messaggio" type="text" maxlength="1000" placeholder="Say something true…">
+      <input id="messaggio" name="messaggio" type="text" maxlength="1000" placeholder="Type your message..." aria-label="Type your message">
       <button class="btn btn-pieno" type="submit" id="invia">Send</button>
     </form>
   </section>
 
-  <!-- ENDING: the connection drops, the screen turns to paper -->
+  <!-- ENDING -->
   <section class="scena" id="fine" hidden aria-live="polite">
     <div class="foglio">
-      <p class="eyebrow caps">Connection lost</p>
-      <p class="chiusa">The connection vanishes, leaving behind only the echo of the Agent's words.</p>
+      <p>The connection vanishes, leaving behind only the echo of Agent's words.</p>
       <p>How did the conversation make you feel? Has your opinion on these issues shifted?</p>
-      <p>Tell us at <a href="mailto:reincantamento@gmail.com">reincantamento@gmail.com</a>.</p>
-      <p>This was only the first incursion from FORMICAIO. More emissaries are on the move. Keep following the Agent on <a href="https://x.com/FORMICAIO_17" target="_blank" rel="noopener">X</a>.</p>
-      <button class="btn" id="ricomincia">Start again</button>
+      <p>You can share it at <a href="mailto:reincantamento@gmail.com">reincantamento@gmail.com</a>.</p>
+      <p>This was only the first incursion from FORMICAIO. More emissaries are on the move. Keep following the agent on <a href="https://x.com/FORMICAIO_17" target="_blank" rel="noopener">X</a></p>
     </div>
   </section>
 
-  <!-- HOW IT WORKS: a paper sheet over the press -->
+  <!-- TUTORIAL -->
   <div class="velo" id="velo" hidden></div>
   <aside class="tutorial" id="tutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitolo" hidden>
     <button class="chiudi" id="chiudiTutorial" aria-label="Close">×</button>
-    <p class="eyebrow caps">Instructions · Sheet 1/1</p>
-    <h2 id="tutorialTitolo">How to use Formicaio</h2>
-    <p>Formicaio is an interactive conversation about work and automation with an AI agent. It works best on a computer with the sound on.</p>
-    <h3 class="caps">Controls</h3>
+    <p id="tutorialTitolo" class="titolo">How to use Formicaio</p>
+    <p>Formicaio is an interactive chat experience about work and automation with an AI agent.
+    Note: This is a desktop experience. Please use a computer and Google Chrome for the best interaction.</p>
+    <strong>CONTROLS</strong>
     <ul>
-      <li>Click, tap or press Enter to advance</li>
-      <li>Type in the chat when prompted</li>
-      <li>Sound on is recommended</li>
-      <li>It takes 10–15 minutes</li>
+      <li>• Click/press Enter to advance</li>
+      <li>• Type in chat when prompted</li>
+      <li>• Sound on recommended</li>
+      <li>• Takes 10-15 minutes</li>
     </ul>
-    <h3 class="caps">Ways to begin</h3>
+    <strong>CONVERSATION EXAMPLES</strong>
     <ul class="esempi">
-      <li>“Lately I've been questioning if my creative work still matters in this AI era”</li>
-      <li>“The office culture kills me, but my team feels like family”</li>
-      <li>“I dream of a future where humans and machines truly collaborate”</li>
-      <li>“Sometimes I wonder if AI understands loneliness like we do”</li>
-      <li>“The line between work and life keeps blurring”</li>
-      <li>“Maybe automation will free us to pursue what really matters”</li>
+      <li>"Lately I've been questioning if my creative work still matters in this AI era"</li>
+      <li>"The office culture kills me, but my team feels like family"</li>
+      <li>"I dream of a future where humans and machines truly collaborate"</li>
+      <li>"Sometimes I wonder if AI understands loneliness like we do"</li>
+      <li>"The line between work and life keeps blurring since the pandemic"</li>
+      <li>"Maybe automation will free us to pursue what really matters"</li>
     </ul>
-    <h3 class="caps">Tips</h3>
+    <strong>TIPS</strong>
     <ul>
-      <li>These are only suggestions: you can talk about anything</li>
-      <li>Be as honest as you can, there are no right or wrong answers</li>
-      <li>We don't store your answers, so your feedback matters</li>
-      <li>Take your time</li>
+      <li>• These are suggested interactions but you can virtually chat about every topic!</li>
+      <li>• Try to be as honest as possible, there are no right or wrong answers</li>
+      <li>• We don't collect your answers, so your feedback is important!</li>
+      <li>• Take your time</li>
     </ul>
   </aside>
 
-  <footer class="banda banda-bottom">
-    <button class="suono caps" id="suono" aria-pressed="false">Sound off</button>
-    <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5" aria-label="Volume">
-    <span class="caps dim hide-s">© 2025–2026 Formicaio · CC BY-NC-SA 4.0</span>
+  <footer class="piede">
+    <button class="suono" id="suono" aria-pressed="false">Sound</button>
+    <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5" aria-label="Volume">
+    <p class="footer_text">© 2025 FORMICAIO VERSION - Licensed under CC BY-NC-SA 4.0</p>
   </footer>
 
   <script src="asset/js/retino.js"></script>

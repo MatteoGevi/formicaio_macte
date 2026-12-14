@@ -6,7 +6,7 @@ Un'opera d'arte conversazionale di Reincantamento. Chi visita incontra l'Agent, 
 
 1. **Ingresso.** Un retino vivo di punti verdi, stampato a 15°. Delle formiche invisibili vagano sullo schermo e lasciano feromone. Anche il cursore di chi visita ne lascia, e le formiche seguono le tracce più forti: è la stigmergia, il modo in cui un formicaio si coordina senza ordini.
 2. **Dialogo.** Ventidue battute introducono l'Agent, una tavola alla volta: *Fuga*, *Sezione*, *Striato*, *Stigmergia*, *Topografia*, *Creste*. Si avanza con un clic, un tap o Invio.
-3. **Conversazione.** Sei scambi con l'Agent, che ricorda tutto quello che è stato detto nella sessione. La banda in alto conta il segnale che resta.
+3. **Conversazione.** Sei scambi con l'Agent, che ricorda tutto quello che è stato detto nella sessione.
 4. **Fine.** La connessione cade e lo schermo passa alla carta: la tavola *Creste* stampata in nero e rosso su crema, con l'invito a scrivere a reincantamento@gmail.com.
 
 ## Linguaggio visivo
@@ -18,8 +18,8 @@ Il sito usa la grammatica di [Minor Index](https://yunglong28.github.io/minor-in
 | Toner | `#82C143`, il verde campionato dalle tavole |
 | Seconda lastra | `#E0483C` su nero (dalle tavole `#812427`), `#E94A37` su carta |
 | Fondo | `#050504` di notte, `#EDEAE3` per la carta |
-| Testo | Archivo, con il maiuscoletto allargato per le etichette. Il logo resta il lettering storico di Formicaio |
-| Furniture | crocini di registro, righelli a tacche, banda con il numero della tavola |
+| Testo | MxPlus Cordata PPC-400, il font pixel storico di Formicaio (`asset/fonts/`) |
+| Furniture | crocini di registro agli angoli |
 
 Non ci sono glow, ombre o gradienti: una pressa non emette luce, mette inchiostro o non lo mette.
 
@@ -33,6 +33,7 @@ asset/js/formicaio.js    la sequenza: copione, tavole, audio, chat, finale
 asset/tavole/            le tavole, in 1920 px e in versione -s.jpg per schermi piccoli
 asset/audio/             menu.mp3 (ingresso e fine), dialogo.mp3
 asset/img/               logo, cursore, favicon
+asset/fonts/             Cordata PPC-400 (woff e ttf)
 code_base.py             backend Flask: serve la pagina e risponde su /ask
 ```
 
@@ -74,6 +75,6 @@ git push heroku redesign-2026:main
 ## Storia
 
 - **Ottobre 2024 – gennaio 2025.** Prima versione per Macte: font pixel, slide illustrate, `gpt-3.5-turbo` senza memoria.
-- **Dicembre 2026.** Riprogettata sulla grammatica di Minor Index. Nuove tavole, retino vivo, Agent con memoria, asset passati da circa 90 MB a 10 MB. La vecchia prova di RAG con LangChain e Google Drive (`src/`) è stata tolta e resta nella storia git.
+- **Dicembre 2026.** Riprogettata sulla grammatica di Minor Index, con testi e font originali. Nuove tavole, retino vivo, Agent con memoria, asset passati da circa 90 MB a 10 MB. La vecchia prova di RAG con LangChain e Google Drive (`src/`) è stata tolta e resta nella storia git.
 
 Licenza: CC BY-NC-SA 4.0.
